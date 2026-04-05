@@ -1,0 +1,140 @@
+<nav
+  class="navbar navbar-expand-lg navbar-dark bg-gradient shadow-lg border-0"
+  style="background: linear-gradient(135deg, #0070e0 0%, #0080ff 100%)"
+>
+  <div class="container-fluid px-4">
+    <!-- Brand -->
+    <a
+      class="navbar-brand d-flex align-items-center fw-bold"
+      href="/"
+      style="font-size: 1.3rem; letter-spacing: 0.5px"
+    >
+      <i class="fas fa-graduation-cap fa-lg me-2"></i>
+      <span>Student Management</span>
+    </a>
+
+    <!-- Toggler Button -->
+    <button
+      class="navbar-toggler border-0 shadow-sm"
+      type="button"
+      data-bs-toggle="collapse"
+      data-bs-target="#navbarSupportedContent"
+      aria-controls="navbarSupportedContent"
+      aria-expanded="false"
+      aria-label="Toggle navigation"
+    >
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <!-- Navbar Content -->
+    <div class="collapse navbar-collapse" id="navbarSupportedContent">
+      <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+        <!-- Home -->
+        <li class="nav-item">
+          <a class="nav-link px-3 py-2 rounded-3 transition-smooth" href="/">
+            <i class="fas fa-home me-2"></i>Home
+          </a>
+        </li>
+
+        <!-- Mahasiswa -->
+        <li class="nav-item">
+          <a
+            class="nav-link px-3 py-2 rounded-3 transition-smooth"
+            href="/mahasiswa"
+          >
+            <i class="fas fa-users me-2"></i>Mahasiswa
+          </a>
+        </li>
+
+        <!-- Kategori -->
+        <li class="nav-item">
+          <a
+            class="nav-link px-3 py-2 rounded-3 transition-smooth"
+            href="/kategori"
+          >
+            <i class="fas fa-layer-group me-2"></i>Kategori
+          </a>
+        </li>
+
+        <!-- Produk -->
+        <li class="nav-item">
+          <a
+            class="nav-link px-3 py-2 rounded-3 transition-smooth"
+            href="/produk"
+          >
+            <i class="fas fa-box-open me-2"></i>Produk
+          </a>
+        </li>
+      </ul>
+
+      <!-- Search Form -->
+      <form class="d-flex gap-2" role="search">
+        <div class="input-group" style="width: 250px">
+          <input
+            class="form-control form-control-sm rounded-start-3 border-0 bg-white bg-opacity-90"
+            type="search"
+            placeholder="Search..."
+            aria-label="Search"
+            style="padding: 0.5rem 1rem; font-size: 0.9rem"
+          />
+          <button
+            class="btn btn-light btn-sm rounded-end-3 border-0"
+            type="submit"
+            style="padding: 0.5rem 1rem"
+          >
+            <i class="fas fa-search"></i>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+</nav>
+
+<style>
+  .transition-smooth {
+    transition: all 0.3s ease;
+  }
+
+  .navbar-nav .nav-link {
+    color: rgba(0, 0, 0, 0.9) !important;
+    font-weight: 500;
+    font-size: 0.95rem;
+  }
+
+  .navbar-nav .nav-link:hover {
+    color: #151515 !important;
+    background-color: rgba(255, 255, 255, 0.15) !important;
+    transform: translateY(-2px);
+  }
+
+  .navbar-nav .nav-link.active {
+    color: #000000 !important;
+    background-color: rgba(255, 255, 255, 0.2) !important;
+    font-weight: 600;
+  }
+
+  .navbar-brand {
+    color: #000000 !important;
+    transition: all 0.3s ease;
+  }
+
+  .navbar-brand:hover {
+    color: #000000 !important;
+    transform: scale(1.05);
+  }
+
+  @media (max-width: 768px) {
+    .navbar-collapse {
+      margin-top: 1rem;
+    }
+
+    .navbar-nav .nav-link {
+      padding: 0.5rem 0 !important;
+      margin-bottom: 0.3rem;
+    }
+
+    .form-control {
+      width: 100% !important;
+    }
+  }
+</style>

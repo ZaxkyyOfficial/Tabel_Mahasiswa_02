@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tambah Mahasiswa</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+      rel="stylesheet"
+    />
+    <style>
+      body {
+        background: linear-gradient(135deg, #ffffff 0%, #e1c4fe 100%);
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 20px;
+      }
+      .card {
+        box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+        border: none;
+        border-radius: 10px;
+      }
+      .card-header {
+        border-radius: 10px 10px 0 0;
+        border: none;
+      }
+      .form-label {
+        font-weight: 600;
+        color: #333;
+        margin-bottom: 8px;
+      }
+      .form-control,
+      .form-select {
+        border-radius: 5px;
+        border: 1px solid #ddd;
+        padding: 10px 15px;
+      }
+      .form-control:focus,
+      .form-select:focus {
+        border-color: #667eea;
+        box-shadow: 0 0 0 0.2rem rgba(102, 126, 234, 0.25);
+      }
+      .preview-img {
+        max-width: 150px;
+        max-height: 150px;
+        display: none;
+        margin-top: 10px;
+        border-radius: 5px;
+        border: 2px solid #667eea;
+        padding: 5px;
+      }
+      .btn {
+        border-radius: 5px;
+        padding: 10px 25px;
+        font-weight: 500;
+        transition: all 0.3s ease;
+      }
+      .btn-success:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 5px 15px rgba(40, 167, 69, 0.4);
+      }
+      .btn-secondary:hover {
+        transform: translateY(-2px);
+      }
+      .required {
+        color: #dc3545;
+      }
+      .file-info {
+        font-size: 12px;
+        color: #6c757d;
+        margin-top: 5px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container" style="max-width: 600px">
+      <div class="card">
+        <div class="card-header bg-success text-white" style="padding: 25px">
+          <h4 class="mb-0">
+            <i class="fas fa-user-plus me-2"></i>Tambah Mahasiswa Baru
+          </h4>
+        </div>
+        <div class="card-body" style="padding: 30px">
+          <form
+            action="/mahasiswa/store"
+            method="POST"
+            enctype="multipart/form-data"
+            id="formMahasiswa"
+          >
+            <!-- Foto -->
+            <div class="mb-4">
+              <label class="form-label">
+                <i class="fas fa-image me-2"></i>Foto Mahasiswa
+              </label>
+              <input
+                type="file"
+                class="form-control"
+                name="foto"
+                id="foto"
+                accept="image/jpeg,image/jpg,image/png,image/gif"
+              />
+              <div class="file-info">
+                <i class="fas fa-info-circle"></i> Format: JPG, PNG, GIF |
+                Ukuran maks: 5MB (Opsional)
+              </div>
+              <div
+                id="fotoPreviewContainer"
+                style="display: none; margin-top: 15px"
+              >
+                <p
+                  class="text-muted"
+                  style="font-size: 13px; margin-bottom: 8px"
+                >
+                  Preview Foto:
+                </p>
+                <img id="fotoPreview" class="preview-img" alt="Preview Foto" />
+              </div>
+            </div>
+
+            <!-- Nama Mahasiswa -->
+            <div class="mb-3">
+              <label class="form-label">
+                <i class="fas fa-user me-2"></i>Nama Mahasiswa
+                <span class="required">*</span>
+              </label>
+              <input
+                type="text"
+                class="form-control"
+                name="nama_mahasiswa"
+                placeholder="Masukkan nama lengkap..."
+                required
+              />
+            </div>
+
+            <!-- NIM -->
+            <div class="mb-3">
+              <label class="form-label">
+                <i class="fas fa-id-card me-2"></i>NIM
+                <span class="required">*</span>
+              </label>
+              <input
+                type="text"
+                class="form-control"
+                name="nim"
+                placeholder="Masukkan nomor induk mahasiswa..."
+                required
+              />
+            </div>
+
+            <!-- Email -->
+            <div class="mb-3">
+              <label class="form-label">
+                <i class="fas fa-envelope me-2"></i>Email
+                <span class="required">*</span>
+              </label>
+              <input
+                type="email"
+                class="form-control"
+                name="email"
+                placeholder="Masukkan email..."
+                required
+              />
+            </div>
+
+            <!-- Tempat Lahir -->
+            <div class="mb-3">
+              <label class="form-label">
+                <i class="fas fa-map-marker-alt me-2"></i>Tempat Lahir
+                <span class="required">*</span>
+              </label>
+              <input
+                type="text"
+                class="form-control"
+                name="tempat_lahir"
+                placeholder="Masukkan tempat lahir..."
+                required
+              />
+            </div>
+
+            <!-- Tanggal Lahir -->
+            <div class="mb-3">
+              <label class="form-label">
+                <i class="fas fa-calendar me-2"></i>Tanggal Lahir
+                <span class="required">*</span>
+              </label>
+              <input
+                type="date"
+                class="form-control"
+                name="tanggal_lahir"
+                required
+              />
+            </div>
+
+            <!-- Alamat -->
+            <div class="mb-4">
+              <label class="form-label">
+                <i class="fas fa-home me-2"></i>Alamat
+                <span class="required">*</span>
+              </label>
+              <textarea
+                class="form-control"
+                name="alamat"
+                rows="3"
+                placeholder="Masukkan alamat lengkap..."
+                required
+              ></textarea>
+            </div>
+
+            <!-- Button -->
+            <div class="d-grid gap-2 d-sm-flex">
+              <button type="submit" class="btn btn-success flex-sm-grow-1">
+                <i class="fas fa-save me-2"></i>Simpan Mahasiswa
+              </button>
+              <a href="/mahasiswa" class="btn btn-secondary flex-sm-grow-1">
+                <i class="fas fa-arrow-left me-2"></i>Kembali
+              </a>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+      // Preview foto dengan validasi
+      document.getElementById("foto").addEventListener("change", function (e) {
+        const file = e.target.files[0];
+        const preview = document.getElementById("fotoPreview");
+        const container = document.getElementById("fotoPreviewContainer");
+
+        if (file) {
+          // Validasi ukuran file
+          if (file.size > 5 * 1024 * 1024) {
+            alert("Ukuran file terlalu besar! Maksimal 5MB");
+            this.value = "";
+            container.style.display = "none";
+            return;
+          }
+
+          const reader = new FileReader();
+          reader.onload = function (event) {
+            preview.src = event.target.result;
+            container.style.display = "block";
+          };
+          reader.readAsDataURL(file);
+        } else {
+          container.style.display = "none";
+        }
+      });
+
+      // Validasi form sebelum submit
+      document
+        .getElementById("formMahasiswa")
+        .addEventListener("submit", function (e) {
+          const nama = document
+            .querySelector('[name="nama_mahasiswa"]')
+            .value.trim();
+          const nim = document.querySelector('[name="nim"]').value.trim();
+          const email = document.querySelector('[name="email"]').value.trim();
+          const tempat = document
+            .querySelector('[name="tempat_lahir"]')
+            .value.trim();
+          const tanggal = document
+            .querySelector('[name="tanggal_lahir"]')
+            .value.trim();
+          const alamat = document.querySelector('[name="alamat"]').value.trim();
+
+          if (!nama || !nim || !email || !tempat || !tanggal || !alamat) {
+            e.preventDefault();
+            alert("Semua field (bertanda *) harus diisi!");
+          }
+        });
+    </script>
+  </body>
+</html>
